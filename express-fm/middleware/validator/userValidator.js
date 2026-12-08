@@ -58,6 +58,15 @@ module.exports.login = validate([
     .bail()
     .isEmail()
     .withMessage("邮箱更是不正确")
+    .custom(async val => {
+      const emailValidate = await User.findOne({ email: val })
+      if (!emailValidate) {
+        return Promise.reject('邮箱未注册')
+      }
+    })
     .bail(),
-  body("password").notEmpty().withMessage("密码不能为空").bail(),
+  body("password")
+    .notEmpty()
+    .withMessage("密码不能为空")
+    .bail(),
 ]);

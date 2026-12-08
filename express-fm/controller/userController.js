@@ -25,7 +25,7 @@ exports.login = async (req, res) => {
 };
 
 exports.list = async (req, res) => {
-  console.log(req.method);
+  console.log(req.user);
   res.send("./user-list");
 };
 

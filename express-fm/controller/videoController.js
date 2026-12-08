@@ -1,5 +1,5 @@
 exports.list = async (req, res) => {
-  console.log(req.method);
+  console.log(req);
   res.send("./user-list");
 };
 
