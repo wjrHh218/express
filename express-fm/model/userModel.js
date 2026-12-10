@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const crypto = require("crypto");
+const { isNull } = require("util");
 
 const md5 = (value) => crypto.createHash("md5").update(value).digest("hex");
 
@@ -37,6 +38,14 @@ const userSchema = new mongoose.Schema({
   age: {
     type: Number,
     default: null,
+  },
+  cover: {
+    type: String,
+    default: null
+  },
+  channeldes: {
+    type: String,
+    default: null
   },
 });
 

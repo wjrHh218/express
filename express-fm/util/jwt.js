@@ -13,8 +13,9 @@ module.exports.verifyToken = async (req, res, next) => {
     res.status(402).json({ error: "请传入token" });
   }
   try {
-    let userinfo = await verify(token, uuid);
-    req.user = userinfo;
+    let userInfo = await verify(token, uuid);
+    // console.log("userInfo:", userInfo)
+    req.user = userInfo;
     next();
   } catch (error) {
     res.status(402).json({ error: "无效token" });
