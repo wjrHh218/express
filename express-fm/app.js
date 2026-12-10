@@ -6,6 +6,7 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded());
+app.use(express.static("public"));
 app.use(cors()); // 服务器跨越
 app.use(morgan("dev")); // 记录日志
 app.use("/api/v1", router);
