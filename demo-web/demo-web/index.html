@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VOD Upload SDK v2 — Demo</title>
+    <style>
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+      :root {
+        --bg: #fafafa;
+        --surface: #fff;
+        --border: #e5e5e5;
+        --border-strong: #d4d4d4;
+        --text: #171717;
+        --text-secondary: #737373;
+        --text-tertiary: #a3a3a3;
+        --accent: #2563eb;
+        --accent-light: #eff6ff;
+        --success: #16a34a;
+        --success-bg: #f0fdf4;
+        --danger: #dc2626;
+        --danger-bg: #fef2f2;
+        --warning: #d97706;
+        --warning-bg: #fffbeb;
+        --radius: 8px;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+        --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+        --mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Menlo', monospace;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+
+      html { font-size: 18px }
+      body {
+        font-family: var(--sans);
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      @media (max-width: 640px) {
+        html { font-size: 16px }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

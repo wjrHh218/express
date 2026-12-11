@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const cors = require("cors"); // 跨域的处理
 const morgan = require("morgan"); // 日志的打印
