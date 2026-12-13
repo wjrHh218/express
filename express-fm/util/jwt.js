@@ -24,7 +24,7 @@ module.exports.verifyToken = async (req, res, next) => {
 
 module.exports.createToken = async (userInfo) => {
   return await tojwt({ userInfo }, uuid, {
-    expiresIn: 60 * 60 * 24,
+    expiresIn: 60 * 60 * 24 * 30,
   });
 };
 
