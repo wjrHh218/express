@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const baseModel = require('./baseModel')
 
 const videoSchema = new mongoose.Schema({
   title: {
@@ -18,10 +19,11 @@ const videoSchema = new mongoose.Schema({
     required: true,
     ref: "User",
   },
-  vodvideoId: {
+  cover: {
     type: String,
-    required: true,
+    required: false,
   },
+  ...baseModel
 });
 
 module.exports = videoSchema;

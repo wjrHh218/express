@@ -6,11 +6,12 @@ const vodController = require("../controller/vodController");
 const { videoValidator } = require("../middleware/validator/videoValidator");
 
 router
-  .get("/lists", videoController.list)
-  .get("/getvod", vodController.getvod)
+  .post("/videolist", videoController.videolist)
+  .get("/getvod", verifyToken(), vodController.getvod)
+  .get("/video/:videoId", verifyToken(false), videoController.video)
   .post(
     "/createvideo",
-    verifyToken,
+    verifyToken(),
     videoValidator,
     videoController.createvideo,
   );

@@ -1,3 +1,5 @@
+const { Video } = require('../model');
+
 var RPCClient = require('@alicloud/pop-core').RPCClient;
 
 function initMtsClient(regionId = 'cn-shanghai') {

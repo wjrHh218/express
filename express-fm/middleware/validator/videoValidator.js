@@ -10,4 +10,8 @@ module.exports.videoValidator = validate([
     .isLength({ max: 20 })
     .withMessage("视频名长度不能小于3")
     .bail(),
+  body("vodvideoId")
+    .notEmpty()
+    .withMessage("vodID不能为空")
+    .bail()
 ]);

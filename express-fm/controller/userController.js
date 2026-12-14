@@ -1,9 +1,65 @@
 const fs = require('fs')
 const { promisify } = require('util')
-const { User } = require("../model");
+const { User, Subscribe } = require("../model");
 const { createToken } = require("../util/jwt");
 const rename = promisify(fs.rename)
 
+// 获取关注信息
+exports.getuser = async (req, res) => {
+  if (res.user) {
+
+  }
+};
+// 用户关注
+// 自己不能关注自己，被关注的粉丝+1
+exports.subscribe = async (req, res) => {
+  const userId = req.user.userInfo._id; // 当前登陆用户的id
+  const { userId: channelId } = req.params
+  if (channelId === userId) {
+    return res.status(401).json({ err: '不能关注自己' });
+  }
+  const record = await Subscribe.findOne({
+    user: userId,
+    channel: channelId
+  })
+
+  if (!record) {
+    await new Subscribe({
+      user: userId,
+      channel: channelId
+    }).save()
+    const user = await User.findById(channelId);
+    user.subscribeCount++;
+    await user.save();
+    res.status(200).json({ msg: '关注成功' });
+  } else {
+    res.status(401).json({ msg: '已经关注过' });
+  }
+};
+// 取消关注
+exports.unsubscribe = async (req, res) => {
+  const userId = req.user.userInfo._id; // 当前登陆用户的id
+  const { userId: channelId } = req.params
+  if (channelId === userId) {
+    return res.status(401).json({ err: '不能取消关注自己' });
+  }
+  const record = await Subscribe.findOne({
+    user: userId,
+    channel: channelId
+  })
+
+  if (record) {
+    // Mongoose 7.x 版本彻底移除了文档实例的 remove() 方法。从 Mongoose 6.x 开始它就被标记为废弃
+    // await record.remove(); //remove 已弃用
+    await record.deleteOne(); //deleteOne
+    const user = await User.findById(channelId);
+    user.subscribeCount--;
+    await user.save();
+    res.status(200).json({ msg: '取消关注成功', user });
+  } else {
+    res.status(200).json({ msg: '还未关注' });
+  }
+};
 // 用户注册
 exports.register = async (req, res) => {
   // console.log(req.body);

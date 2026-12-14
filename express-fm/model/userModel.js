@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const crypto = require("crypto");
 const { isNull } = require("util");
+const baseModel = require('./baseModel')
 
 const md5 = (value) => crypto.createHash("md5").update(value).digest("hex");
 
@@ -27,14 +28,6 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: null,
   },
-  createAt: {
-    type: Date,
-    default: Date.now(),
-  },
-  updateAt: {
-    type: Date,
-    default: Date.now(),
-  },
   age: {
     type: Number,
     default: null,
@@ -47,6 +40,11 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: null
   },
+  subscribeCount: {
+    type: Number,
+    default: 0
+  },
+  ...baseModel
 });
 
 module.exports = userSchema;
