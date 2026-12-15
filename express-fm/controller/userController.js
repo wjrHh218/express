@@ -5,11 +5,41 @@ const { User, Subscribe } = require("../model");
 const { createToken } = require("../util/jwt");
 const rename = promisify(fs.rename);
 
+exports.getchannel = async (req, res) => {
+  let channelList = await Subscribe.find({
+    channel: req.user.userInfo._id,
+  }).populate("user");
+  channelList = channelList.map(item => {
+    return {
+      ...lodash.pick(item.channel, [
+        "_id",
+        "username",
+        "image",
+        "subscribeCount",
+        "cover",
+        "channeldes",
+      ]),
+    }
+  })
+  res.status(200).json(channelList);
+};
+
 exports.getsubscribe = async (req, res) => {
   let subscribeList = await Subscribe.find({
     user: req.params.userId,
   }).populate("channel");
-
+  subscribeList = subscribeList.map(item => {
+    return {
+      ...lodash.pick(item.channel, [
+        "_id",
+        "username",
+        "image",
+        "subscribeCount",
+        "cover",
+        "channeldes",
+      ]),
+    }
+  })
   res.status(200).json(subscribeList);
 };
 // 获取关注信息

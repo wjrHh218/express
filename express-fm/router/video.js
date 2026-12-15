@@ -6,6 +6,12 @@ const vodController = require("../controller/vodController");
 const { videoValidator } = require("../middleware/validator/videoValidator");
 
 router
+  .post("/likeList", verifyToken(), videoController.likeList)
+  .get("/dislike/:videoId", verifyToken(), videoController.dislike)
+  .get("/like/:videoId", verifyToken(), videoController.like)
+  .delete("/deletecomment/:videoId/:commentId", verifyToken(), videoController.deletecomment)
+  .post("/commentlist/:videoId", verifyToken(), videoController.commentlist)
+  .post("/comment/:videoId", verifyToken(), videoController.comment)
   .post("/videolist", videoController.videolist)
   .get("/getvod", verifyToken(), vodController.getvod)
   .get("/video/:videoId", verifyToken(false), videoController.video)
