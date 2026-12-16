@@ -11,7 +11,7 @@
  Target Server Version : 90007 (9.0.7)
  File Encoding         : 65001
 
- Date: 15/12/2026 21:45:24
+ Date: 16/12/2026 17:19:35
 */
 
 
@@ -30,6 +30,14 @@ db.getCollection("subscribes").insert([ {
     channel: ObjectId("6b1f7996f19ec7db811850ac"),
     createAt: ISODate("2026-12-15T07:35:30.082Z"),
     updateAt: ISODate("2026-12-15T07:35:30.082Z"),
+    __v: Int32("0")
+} ]);
+db.getCollection("subscribes").insert([ {
+    _id: ObjectId("6b221240b8201be486ca4e12"),
+    user: ObjectId("6b19f79323ac91197d182885"),
+    channel: ObjectId("6b1f5e6c86622610b7d90e56"),
+    createAt: ISODate("2026-12-16T04:20:34.856Z"),
+    updateAt: ISODate("2026-12-16T04:20:34.856Z"),
     __v: Int32("0")
 } ]);
 

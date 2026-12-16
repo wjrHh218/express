@@ -6,6 +6,7 @@ const vodController = require("../controller/vodController");
 const { videoValidator } = require("../middleware/validator/videoValidator");
 
 router
+  // 作业1，修改视频的信息，2，删除视频
   .post("/likeList", verifyToken(), videoController.likeList)
   .get("/dislike/:videoId", verifyToken(), videoController.dislike)
   .get("/like/:videoId", verifyToken(), videoController.like)

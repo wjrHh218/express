@@ -1,12 +1,14 @@
-const { Video, Videocomment, Videolike } = require("../model");
+const { Video, Videocomment, Videolike, Subscribe } = require("../model");
 
 exports.likeList = async (req, res) => {
   const { pageNum = 1, pageSize = 10 } = req.body;
-  const likes = await Videolike.find({ like: 1, user: req.user.userInfo._id })
+  const user = req.user.userInfo._id;
+  const likes = await Videolike.find({ like: 1, user })
     .skip((pageNum - 1) * pageSize)
     .limit(pageSize)
     .populate('video', '_id title vodvideoId user')
-  res.status(200).json(likes)
+  const likeCount = await Videolike.countDocuments({ like: 1, user })
+  res.status(200).json({ likes, likeCount })
 };
 
 exports.dislike = async (req, res) => {
@@ -152,8 +154,25 @@ exports.videolist = async (req, res) => {
 
 exports.video = async (req, res) => {
   const { videoId } = req.params // 查询的是_id
-  const videoInfo = await Video.findById(videoId)
+  let videoInfo = await Video.findById(videoId)
     .populate('user', '_id username cover') // 返回用户信息,第二个参数是筛选要返回的信息
+
+  videoInfo = videoInfo.toJSON()
+  videoInfo.islike = false;
+  videoInfo.disislike = false;
+  videoInfo.isSubscribe = false;
+  if (req.user.userInfo) {
+    const userId = req.user.userInfo._id
+    if (await Videolike.findOne({ user: userId, video: videoId, like: 1 })) {
+      videoInfo.islike = true;
+    }
+    if (await Videolike.findOne({ user: userId, video: videoId, like: -1 })) {
+      videoInfo.disislike = true;
+    }
+    if (await Subscribe.findOne({ user: userId, channel: videoInfo._id })) {
+      videoInfo.isSubscribe = true;
+    }
+  }
   res.status(200).json(videoInfo)
 };
 
